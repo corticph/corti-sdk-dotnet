@@ -7,6 +7,12 @@ namespace Corti;
 public record CodesGeneralPredictRequest
 {
     /// <summary>
+    /// With the optional header `X-Corti-Retention-Policy: none`, the API processes the request as expected, but does not retain data. Endpoints that persist data do not save it. Endpoints that do not persist data leave no record of the request. The response includes the header `X-Corti-Retention-Policy: acknowledged` to confirm that the API applied the retention preference. If you omit the header or set it to any other value, the default retention policy applies and the API retains the data.
+    /// </summary>
+    [JsonIgnore]
+    public CodesPredictRequestXCortiRetentionPolicy? CortiRetentionPolicy { get; set; }
+
+    /// <summary>
     /// List of coding systems for prediction
     /// </summary>
     [JsonPropertyName("system")]
