@@ -15,7 +15,7 @@ public record AgenticRegistryConnectorReference : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Name of the registry connector.
+    /// Scoped slug (`@namespace/name`) of the registry connector.
     /// </summary>
     [JsonPropertyName("id")]
     public required string Id { get; set; }

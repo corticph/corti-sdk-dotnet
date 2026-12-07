@@ -31,7 +31,7 @@ public record CommonMcpConnector : IJsonOnDeserialized
     public string? Name { get; set; }
 
     /// <summary>
-    /// MCP server endpoint URL. Present on inline connectors; registry-sourced connectors bundle their servers in the registry payload instead.
+    /// MCP server endpoint URL. Present on inline connectors; registry-sourced connectors bundle their servers in the registry version's `config` instead.
     /// </summary>
     [JsonPropertyName("url")]
     public string? Url { get; set; }

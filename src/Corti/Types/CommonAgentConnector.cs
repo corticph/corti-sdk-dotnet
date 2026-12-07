@@ -28,7 +28,7 @@ public record CommonAgentConnector : IJsonOnDeserialized
     public string? AgentId { get; set; }
 
     /// <summary>
-    /// Registry source of the connector. Present only on registry-sourced connectors; inline connectors omit `registry` entirely. For `agent`-type registry connectors, the registry entry's `payload.systemPrompt` is required and always exposed by the API.
+    /// Registry source of the connector. Present only on registry-sourced connectors; inline connectors omit `registry` entirely. For `agent`-type registry connectors, the registry entry's `config.systemPrompt` is required and always exposed by the API.
     /// </summary>
     [JsonPropertyName("registry")]
     public AgenticRegistryConnectorReferenceResolved? Registry { get; set; }

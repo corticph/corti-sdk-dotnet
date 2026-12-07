@@ -37,7 +37,7 @@ public record CommonSchemaConnector : IJsonOnDeserialized
     public string? Description { get; set; }
 
     /// <summary>
-    /// JSON Schema defining the tool's output shape. Present on inline connectors; registry-sourced connectors carry bundled schema definitions in the registry payload instead.
+    /// JSON Schema defining the tool's output shape. Present on inline connectors; registry-sourced connectors carry bundled schema definitions in the registry version's `config` instead.
     /// </summary>
     [JsonPropertyName("schema")]
     public Dictionary<string, object?>? Schema { get; set; }

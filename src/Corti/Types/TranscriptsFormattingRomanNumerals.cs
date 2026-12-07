@@ -3,43 +3,43 @@ using global::System.Text.Json.Serialization;
 
 namespace Corti;
 
-[JsonConverter(typeof(AgenticRegistryConnectorStatusSerializer))]
-public enum AgenticRegistryConnectorStatus
+[JsonConverter(typeof(TranscriptsFormattingRomanNumeralsSerializer))]
+public enum TranscriptsFormattingRomanNumerals
 {
-    [EnumMember(Value = "private")]
-    Private,
+    [EnumMember(Value = "upper")]
+    Upper,
 
-    [EnumMember(Value = "public")]
-    Public,
+    [EnumMember(Value = "lower")]
+    Lower,
 
-    [EnumMember(Value = "archived")]
-    Archived,
+    [EnumMember(Value = "as_dictated")]
+    AsDictated,
 }
 
-internal class AgenticRegistryConnectorStatusSerializer
-    : global::System.Text.Json.Serialization.JsonConverter<AgenticRegistryConnectorStatus>
+internal class TranscriptsFormattingRomanNumeralsSerializer
+    : global::System.Text.Json.Serialization.JsonConverter<TranscriptsFormattingRomanNumerals>
 {
     private static readonly global::System.Collections.Generic.Dictionary<
         string,
-        AgenticRegistryConnectorStatus
+        TranscriptsFormattingRomanNumerals
     > _stringToEnum = new()
     {
-        { "private", AgenticRegistryConnectorStatus.Private },
-        { "public", AgenticRegistryConnectorStatus.Public },
-        { "archived", AgenticRegistryConnectorStatus.Archived },
+        { "upper", TranscriptsFormattingRomanNumerals.Upper },
+        { "lower", TranscriptsFormattingRomanNumerals.Lower },
+        { "as_dictated", TranscriptsFormattingRomanNumerals.AsDictated },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
-        AgenticRegistryConnectorStatus,
+        TranscriptsFormattingRomanNumerals,
         string
     > _enumToString = new()
     {
-        { AgenticRegistryConnectorStatus.Private, "private" },
-        { AgenticRegistryConnectorStatus.Public, "public" },
-        { AgenticRegistryConnectorStatus.Archived, "archived" },
+        { TranscriptsFormattingRomanNumerals.Upper, "upper" },
+        { TranscriptsFormattingRomanNumerals.Lower, "lower" },
+        { TranscriptsFormattingRomanNumerals.AsDictated, "as_dictated" },
     };
 
-    public override AgenticRegistryConnectorStatus Read(
+    public override TranscriptsFormattingRomanNumerals Read(
         ref global::System.Text.Json.Utf8JsonReader reader,
         global::System.Type typeToConvert,
         global::System.Text.Json.JsonSerializerOptions options
@@ -53,7 +53,7 @@ internal class AgenticRegistryConnectorStatusSerializer
 
     public override void Write(
         global::System.Text.Json.Utf8JsonWriter writer,
-        AgenticRegistryConnectorStatus value,
+        TranscriptsFormattingRomanNumerals value,
         global::System.Text.Json.JsonSerializerOptions options
     )
     {
@@ -62,7 +62,7 @@ internal class AgenticRegistryConnectorStatusSerializer
         );
     }
 
-    public override AgenticRegistryConnectorStatus ReadAsPropertyName(
+    public override TranscriptsFormattingRomanNumerals ReadAsPropertyName(
         ref global::System.Text.Json.Utf8JsonReader reader,
         global::System.Type typeToConvert,
         global::System.Text.Json.JsonSerializerOptions options
@@ -78,7 +78,7 @@ internal class AgenticRegistryConnectorStatusSerializer
 
     public override void WriteAsPropertyName(
         global::System.Text.Json.Utf8JsonWriter writer,
-        AgenticRegistryConnectorStatus value,
+        TranscriptsFormattingRomanNumerals value,
         global::System.Text.Json.JsonSerializerOptions options
     )
     {

@@ -49,9 +49,6 @@ public record AgenticAgentsCreateRequest
     [JsonPropertyName("connectors")]
     public IEnumerable<CommonConnectorCreateRequest>? Connectors { get; set; }
 
-    [JsonPropertyName("labels")]
-    public Dictionary<string, string>? Labels { get; set; }
-
     /// <inheritdoc />
     public override string ToString()
     {
