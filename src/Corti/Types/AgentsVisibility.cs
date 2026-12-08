@@ -8,12 +8,6 @@ public enum AgentsVisibility
 {
     [EnumMember(Value = "private")]
     Private,
-
-    [EnumMember(Value = "unlisted")]
-    Unlisted,
-
-    [EnumMember(Value = "public")]
-    Public,
 }
 
 internal class AgentsVisibilitySerializer
@@ -22,22 +16,12 @@ internal class AgentsVisibilitySerializer
     private static readonly global::System.Collections.Generic.Dictionary<
         string,
         AgentsVisibility
-    > _stringToEnum = new()
-    {
-        { "private", AgentsVisibility.Private },
-        { "unlisted", AgentsVisibility.Unlisted },
-        { "public", AgentsVisibility.Public },
-    };
+    > _stringToEnum = new() { { "private", AgentsVisibility.Private } };
 
     private static readonly global::System.Collections.Generic.Dictionary<
         AgentsVisibility,
         string
-    > _enumToString = new()
-    {
-        { AgentsVisibility.Private, "private" },
-        { AgentsVisibility.Unlisted, "unlisted" },
-        { AgentsVisibility.Public, "public" },
-    };
+    > _enumToString = new() { { AgentsVisibility.Private, "private" } };
 
     public override AgentsVisibility Read(
         ref global::System.Text.Json.Utf8JsonReader reader,
