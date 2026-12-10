@@ -5,32 +5,26 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 /// <summary>
-/// An icon resource, following the MCP `Icon` shape.
+/// The registry source of an attached connector. Present only on registry-sourced connectors; inline connectors omit `registry` entirely. `version` is the version resolved at attach time (the latest at that moment unless pinned); it is never re-synced.
 /// </summary>
 [Serializable]
-public record AgenticRegistryIcon : IJsonOnDeserialized
+public record AgenticRegistryConnectorReferenceResolved : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Icon source URL.
+    /// Scoped slug (`@namespace/name`) of the registry connector.
     /// </summary>
-    [JsonPropertyName("src")]
-    public required string Src { get; set; }
+    [JsonPropertyName("id")]
+    public required string Id { get; set; }
 
     /// <summary>
-    /// MIME type of the icon resource.
+    /// Configuration version resolved at attach time; not re-synced when the registry publishes newer versions.
     /// </summary>
-    [JsonPropertyName("mimeType")]
-    public string? MimeType { get; set; }
-
-    /// <summary>
-    /// `WxH` size hints (e.g. `48x48`), or `any` for scalable icons.
-    /// </summary>
-    [JsonPropertyName("sizes")]
-    public IEnumerable<string>? Sizes { get; set; }
+    [JsonPropertyName("version")]
+    public required string Version { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
