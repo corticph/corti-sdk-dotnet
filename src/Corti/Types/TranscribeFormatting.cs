@@ -47,6 +47,12 @@ public record TranscribeFormatting : IJsonOnDeserialized
     [JsonPropertyName("ordinals")]
     public TranscribeFormattingOrdinals? Ordinals { get; set; }
 
+    /// <summary>
+    /// Formatting for roman numerals.
+    /// </summary>
+    [JsonPropertyName("romanNumerals")]
+    public TranscribeFormattingRomanNumerals? RomanNumerals { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

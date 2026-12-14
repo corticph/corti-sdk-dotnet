@@ -4,39 +4,30 @@ using global::System.Text.Json.Serialization;
 
 namespace Corti;
 
-/// <summary>
-/// What the connector can do once attached.
-/// </summary>
 [Serializable]
-public record AgenticRegistryConnectorCapabilities : IJsonOnDeserialized
+public record RecordingsListItem : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Emits incremental updates during a task.
+    /// The unique identifier of the recording.
     /// </summary>
-    [JsonPropertyName("streaming")]
-    public bool? Streaming { get; set; }
+    [JsonPropertyName("id")]
+    public required string Id { get; set; }
 
     /// <summary>
-    /// Accepted input media types.
+    /// The timestamp when the recording was created.
     /// </summary>
-    [JsonPropertyName("inputModes")]
-    public IEnumerable<string>? InputModes { get; set; }
+    [JsonPropertyName("createdAt")]
+    public required DateTime CreatedAt { get; set; }
 
     /// <summary>
-    /// Produced output media types.
+    /// The duration of the recording audio in seconds. Omitted when not yet known, e.g. for recordings uploaded before this field was introduced.
     /// </summary>
-    [JsonPropertyName("outputModes")]
-    public IEnumerable<string>? OutputModes { get; set; }
-
-    /// <summary>
-    /// Names of tools the connector exposes to the agent.
-    /// </summary>
-    [JsonPropertyName("tools")]
-    public IEnumerable<string>? Tools { get; set; }
+    [JsonPropertyName("duration")]
+    public double? Duration { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
