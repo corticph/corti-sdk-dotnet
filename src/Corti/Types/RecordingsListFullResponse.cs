@@ -5,23 +5,18 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 [Serializable]
-public record CommonErrorResponseErrorDetailsValidationErrorsItem : IJsonOnDeserialized
+public record RecordingsListFullResponse : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The field that failed validation.
+    /// A list of recordings for the interaction.
     /// </summary>
-    [JsonPropertyName("field")]
-    public required string Field { get; set; }
-
-    /// <summary>
-    /// Why the field failed validation.
-    /// </summary>
-    [JsonPropertyName("reason")]
-    public required string Reason { get; set; }
+    [JsonPropertyName("recordings")]
+    public IEnumerable<RecordingsListItem> Recordings { get; set; } =
+        new List<RecordingsListItem>();
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
