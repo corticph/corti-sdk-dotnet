@@ -4,27 +4,19 @@ using global::System.Text.Json.Serialization;
 
 namespace Corti;
 
-/// <summary>
-/// A page of contexts.
-/// </summary>
 [Serializable]
-public record AgenticContextsListResponse : IJsonOnDeserialized
+public record RecordingsListFullResponse : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Contexts on the current page.
+    /// A list of recordings for the interaction.
     /// </summary>
-    [JsonPropertyName("contexts")]
-    public IEnumerable<AgenticContext> Contexts { get; set; } = new List<AgenticContext>();
-
-    [JsonPropertyName("nextPageToken")]
-    public string? NextPageToken { get; set; }
-
-    [JsonPropertyName("totalSize")]
-    public int? TotalSize { get; set; }
+    [JsonPropertyName("recordings")]
+    public IEnumerable<RecordingsListItem> Recordings { get; set; } =
+        new List<RecordingsListItem>();
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

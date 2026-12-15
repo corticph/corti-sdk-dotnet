@@ -5,27 +5,27 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 /// <summary>
-/// A page of registry connectors.
+/// Descendant sections that inherit from this section.
 /// </summary>
 [Serializable]
-public record AgenticRegistryConnectorsListResponse : IJsonOnDeserialized
+public record GuidedSectionImpactSections : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Registry connectors on the current page.
+    /// True when the group does not hold all the descendant sections. The 50-entry display cap or the inheritance depth cap can cause this.
     /// </summary>
-    [JsonPropertyName("connectors")]
-    public IEnumerable<AgenticRegistryConnector> Connectors { get; set; } =
-        new List<AgenticRegistryConnector>();
+    [JsonPropertyName("truncated")]
+    public required bool Truncated { get; set; }
 
-    [JsonPropertyName("nextPageToken")]
-    public string? NextPageToken { get; set; }
-
-    [JsonPropertyName("totalSize")]
-    public int? TotalSize { get; set; }
+    /// <summary>
+    /// The descendant sections. Holds at most 50 entries.
+    /// </summary>
+    [JsonPropertyName("items")]
+    public IEnumerable<GuidedSectionImpactSectionItem> Items { get; set; } =
+        new List<GuidedSectionImpactSectionItem>();
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

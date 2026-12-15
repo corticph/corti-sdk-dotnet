@@ -4,24 +4,28 @@ using global::System.Text.Json.Serialization;
 
 namespace Corti;
 
+/// <summary>
+/// Templates whose generation output changes when this section changes.
+/// </summary>
 [Serializable]
-public record CommonErrorResponseErrorDetailsValidationErrorsItem : IJsonOnDeserialized
+public record GuidedSectionImpactTemplates : IJsonOnDeserialized
 {
     [JsonExtensionData]
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The field that failed validation.
+    /// True when the group does not hold all the templates. The 50-entry display cap or the inheritance depth cap can cause this.
     /// </summary>
-    [JsonPropertyName("field")]
-    public required string Field { get; set; }
+    [JsonPropertyName("truncated")]
+    public required bool Truncated { get; set; }
 
     /// <summary>
-    /// Why the field failed validation.
+    /// The templates that the change can affect. Holds at most 50 entries.
     /// </summary>
-    [JsonPropertyName("reason")]
-    public required string Reason { get; set; }
+    [JsonPropertyName("items")]
+    public IEnumerable<GuidedSectionImpactTemplateItem> Items { get; set; } =
+        new List<GuidedSectionImpactTemplateItem>();
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
