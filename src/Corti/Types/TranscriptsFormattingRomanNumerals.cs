@@ -3,53 +3,43 @@ using global::System.Text.Json.Serialization;
 
 namespace Corti;
 
-[JsonConverter(typeof(CommonConnectorTypeSerializer))]
-public enum CommonConnectorType
+[JsonConverter(typeof(TranscriptsFormattingRomanNumeralsSerializer))]
+public enum TranscriptsFormattingRomanNumerals
 {
-    [EnumMember(Value = "registry")]
-    Registry,
+    [EnumMember(Value = "upper")]
+    Upper,
 
-    [EnumMember(Value = "mcp")]
-    Mcp,
+    [EnumMember(Value = "lower")]
+    Lower,
 
-    [EnumMember(Value = "agent")]
-    Agent,
-
-    [EnumMember(Value = "a2a")]
-    A2A,
-
-    [EnumMember(Value = "schema")]
-    Schema,
+    [EnumMember(Value = "as_dictated")]
+    AsDictated,
 }
 
-internal class CommonConnectorTypeSerializer
-    : global::System.Text.Json.Serialization.JsonConverter<CommonConnectorType>
+internal class TranscriptsFormattingRomanNumeralsSerializer
+    : global::System.Text.Json.Serialization.JsonConverter<TranscriptsFormattingRomanNumerals>
 {
     private static readonly global::System.Collections.Generic.Dictionary<
         string,
-        CommonConnectorType
+        TranscriptsFormattingRomanNumerals
     > _stringToEnum = new()
     {
-        { "registry", CommonConnectorType.Registry },
-        { "mcp", CommonConnectorType.Mcp },
-        { "agent", CommonConnectorType.Agent },
-        { "a2a", CommonConnectorType.A2A },
-        { "schema", CommonConnectorType.Schema },
+        { "upper", TranscriptsFormattingRomanNumerals.Upper },
+        { "lower", TranscriptsFormattingRomanNumerals.Lower },
+        { "as_dictated", TranscriptsFormattingRomanNumerals.AsDictated },
     };
 
     private static readonly global::System.Collections.Generic.Dictionary<
-        CommonConnectorType,
+        TranscriptsFormattingRomanNumerals,
         string
     > _enumToString = new()
     {
-        { CommonConnectorType.Registry, "registry" },
-        { CommonConnectorType.Mcp, "mcp" },
-        { CommonConnectorType.Agent, "agent" },
-        { CommonConnectorType.A2A, "a2a" },
-        { CommonConnectorType.Schema, "schema" },
+        { TranscriptsFormattingRomanNumerals.Upper, "upper" },
+        { TranscriptsFormattingRomanNumerals.Lower, "lower" },
+        { TranscriptsFormattingRomanNumerals.AsDictated, "as_dictated" },
     };
 
-    public override CommonConnectorType Read(
+    public override TranscriptsFormattingRomanNumerals Read(
         ref global::System.Text.Json.Utf8JsonReader reader,
         global::System.Type typeToConvert,
         global::System.Text.Json.JsonSerializerOptions options
@@ -63,7 +53,7 @@ internal class CommonConnectorTypeSerializer
 
     public override void Write(
         global::System.Text.Json.Utf8JsonWriter writer,
-        CommonConnectorType value,
+        TranscriptsFormattingRomanNumerals value,
         global::System.Text.Json.JsonSerializerOptions options
     )
     {
@@ -72,7 +62,7 @@ internal class CommonConnectorTypeSerializer
         );
     }
 
-    public override CommonConnectorType ReadAsPropertyName(
+    public override TranscriptsFormattingRomanNumerals ReadAsPropertyName(
         ref global::System.Text.Json.Utf8JsonReader reader,
         global::System.Type typeToConvert,
         global::System.Text.Json.JsonSerializerOptions options
@@ -88,7 +78,7 @@ internal class CommonConnectorTypeSerializer
 
     public override void WriteAsPropertyName(
         global::System.Text.Json.Utf8JsonWriter writer,
-        CommonConnectorType value,
+        TranscriptsFormattingRomanNumerals value,
         global::System.Text.Json.JsonSerializerOptions options
     )
     {

@@ -5,7 +5,7 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 /// <summary>
-/// A connector provisioned from a registry entry.
+/// Deprecated: a connector provisioned from a registry entry, kept for backward compatibility with existing v2 clients and already-attached connectors. Internally the server replaces `type: registry` with the connector's actual type (`agent` for registry experts); new integrations should use the per-type `registry` reference.
 /// </summary>
 [Serializable]
 public record CommonRegistryConnectorProvisioned : IJsonOnDeserialized
@@ -46,10 +46,16 @@ public record CommonRegistryConnectorProvisioned : IJsonOnDeserialized
     public string? Id { get; set; }
 
     /// <summary>
-    /// Whether the connector is active for invocations. Only `schema` connectors return this field today; `mcp`, `registry`, `agent`, and `a2a` connectors omit it (treat as enabled).
+    /// Whether the connector is active for invocations; `false` means the connector is not offered to the model on subsequent runs. Every connector type returns this field.
     /// </summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; set; }
+
+    /// <summary>
+    /// Authentication configuration
+    /// </summary>
+    [JsonPropertyName("auth")]
+    public IEnumerable<CommonConnectorAuth>? Auth { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

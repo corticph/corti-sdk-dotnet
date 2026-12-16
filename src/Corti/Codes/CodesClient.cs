@@ -30,6 +30,7 @@ public partial class CodesClient : ICodesClient
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
+                    .Add("X-Corti-Retention-Policy", request.CortiRetentionPolicy)
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
                     .Add(options?.AdditionalHeaders)
