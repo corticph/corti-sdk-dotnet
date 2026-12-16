@@ -1,4 +1,5 @@
 using Corti;
+using Corti.Agentic.Agents;
 using Corti.Core;
 
 namespace Corti.Agentic;
@@ -6,7 +7,7 @@ namespace Corti.Agentic;
 public partial interface IAgentsClient
 {
     public Corti.Agentic.Agents.ITasksClient Tasks { get; }
-    public Corti.Agentic.Agents.IConnectorsClient Connectors { get; }
+    public IConnectorsClient Connectors { get; }
 
     /// <summary>
     /// Lists agents visible to the caller. `private` agents are visible only to
