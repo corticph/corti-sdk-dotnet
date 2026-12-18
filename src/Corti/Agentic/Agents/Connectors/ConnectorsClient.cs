@@ -777,22 +777,20 @@ public partial class ConnectorsClient : IConnectorsClient
     /// Each connector type accepts a different subset of the request fields; providing a field the type does not accept returns `400` `CONNECTOR_FIELD_NOT_PATCHABLE` with `field` and `type` details:
     /// | Field | mcp | a2a | schema | agent | registry (agent) |
     /// | -- | -- | -- | -- | -- | -- |
-    /// | `enabled` | yes | yes | yes | yes | yes |
     /// | `name` | yes | yes | yes (re-validated) | no | no |
     /// | `url` | yes | yes | no | no | no |
     /// | `auth` | yes | no | no | no | no |
     /// | `config` | no | no | no | no | yes (resolved against the referenced
     /// version's `configSchema`) |
-    /// Null semantics per field: `enabled: null` resets to the default
-    /// `true`; `auth: null` (mcp) resets auth to `none`; `config: null`
-    /// (registry agent) clears the resolved config; `name: null` and
-    /// `url: null` return `400` `CONNECTOR_FIELD_NOT_CLEARABLE`.
+    /// Null semantics per field: `auth: null` (mcp) resets auth to `none`;
+    /// `config: null` (registry agent) clears the resolved config;
+    /// `name: null` and `url: null` return `400` `CONNECTOR_FIELD_NOT_CLEARABLE`.
     /// </summary>
     /// <example><code>
     /// await client.Agentic.Agents.Connectors.UpdateAsync(
     ///     "agt.0192f4c8-2c5a-7b3e-9f1a-3c8d6e2b7a40",
     ///     "con.0192f4c8-7baf-7083-a46f-81d2bd70cf95",
-    ///     new AgenticConnectorsPatchRequest { Enabled = false }
+    ///     new AgenticConnectorsPatchRequest { Name = "textgen-v2" }
     /// );
     /// </code></example>
     public WithRawResponseTask<CommonConnectorResponse> UpdateAsync(

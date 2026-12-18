@@ -52,7 +52,7 @@ public record CommonMcpConnector : IJsonOnDeserialized
     public string? Id { get; set; }
 
     /// <summary>
-    /// Whether the connector is active for invocations; `false` means the connector is not offered to the model on subsequent runs. Every connector type returns this field.
+    /// Whether the connector is active for invocations. Only `schema` connectors return this field today; `mcp`, `registry`, `agent`, and `a2a` connectors omit it (treat as enabled).
     /// </summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; set; }

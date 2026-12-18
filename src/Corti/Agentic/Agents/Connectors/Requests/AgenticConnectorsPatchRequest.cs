@@ -8,12 +8,6 @@ namespace Corti.Agentic.Agents;
 public record AgenticConnectorsPatchRequest
 {
     /// <summary>
-    /// Whether the connector is active. `null` resets to the default `true`.
-    /// </summary>
-    [JsonPropertyName("enabled")]
-    public bool? Enabled { get; set; }
-
-    /// <summary>
     /// New connector name. `null` is rejected with `400` `CONNECTOR_FIELD_NOT_CLEARABLE`.
     /// </summary>
     [JsonPropertyName("name")]
