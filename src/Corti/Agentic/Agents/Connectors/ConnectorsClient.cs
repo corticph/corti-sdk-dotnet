@@ -670,20 +670,6 @@ public partial class ConnectorsClient : IConnectorsClient
                                         ),
                                     }
                                 );
-                            case 501:
-                                throw new NotImplementedError(
-                                    JsonUtils.Deserialize<CommonErrorResponse>(responseBody),
-                                    rawResponse: new Corti.RawResponse()
-                                    {
-                                        StatusCode = response.Raw.StatusCode,
-                                        Url =
-                                            response.Raw.RequestMessage?.RequestUri
-                                            ?? new Uri("about:blank"),
-                                        Headers = ResponseHeaders.FromHttpResponseMessage(
-                                            response.Raw
-                                        ),
-                                    }
-                                );
                         }
                     }
                     catch (JsonException)
@@ -723,7 +709,18 @@ public partial class ConnectorsClient : IConnectorsClient
     /// <example><code>
     /// await client.Agentic.Agents.Connectors.CreateAsync(
     ///     "agt.0192f4c8-2c5a-7b3e-9f1a-3c8d6e2b7a40",
-    ///     new CommonRegistryConnectorCreate { Name = "pubmed-expert" }
+    ///     new Dictionary&lt;object, object?&gt;()
+    ///     {
+    ///         {
+    ///             "registry",
+    ///             new Dictionary&lt;object, object?&gt;()
+    ///             {
+    ///                 { "id", "@corti/pubmed-expert" },
+    ///                 { "version", "1.0.0" },
+    ///             }
+    ///         },
+    ///         { "type", "agent" },
+    ///     }
     /// );
     /// </code></example>
     public WithRawResponseTask<CommonConnectorResponse> CreateAsync(
@@ -776,14 +773,24 @@ public partial class ConnectorsClient : IConnectorsClient
 
     /// <summary>
     /// Partially updates an agent-scoped connector using JSON Merge Patch
-    /// (RFC 7386). `type` is immutable.
-    /// **Future scope**:  not yet implemented; the server returns `501`.
+    /// (RFC 7386). `type` is immutable. The update is applied in place: the connector id is stable and the change takes effect on the next run.
+    /// Each connector type accepts a different subset of the request fields; providing a field the type does not accept returns `400` `CONNECTOR_FIELD_NOT_PATCHABLE` with `field` and `type` details:
+    /// | Field | mcp | a2a | schema | agent | registry (agent) |
+    /// | -- | -- | -- | -- | -- | -- |
+    /// | `name` | yes | yes | yes (re-validated) | no | no |
+    /// | `url` | yes | yes | no | no | no |
+    /// | `auth` | yes | no | no | no | no |
+    /// | `config` | no | no | no | no | yes (resolved against the referenced
+    /// version's `configSchema`) |
+    /// Null semantics per field: `auth: null` (mcp) resets auth to `none`;
+    /// `config: null` (registry agent) clears the resolved config;
+    /// `name: null` and `url: null` return `400` `CONNECTOR_FIELD_NOT_CLEARABLE`.
     /// </summary>
     /// <example><code>
     /// await client.Agentic.Agents.Connectors.UpdateAsync(
     ///     "agt.0192f4c8-2c5a-7b3e-9f1a-3c8d6e2b7a40",
     ///     "con.0192f4c8-7baf-7083-a46f-81d2bd70cf95",
-    ///     new AgenticConnectorsPatchRequest { Enabled = false }
+    ///     new AgenticConnectorsPatchRequest { Name = "textgen-v2" }
     /// );
     /// </code></example>
     public WithRawResponseTask<CommonConnectorResponse> UpdateAsync(
