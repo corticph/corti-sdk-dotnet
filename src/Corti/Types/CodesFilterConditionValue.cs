@@ -33,22 +33,22 @@ public class CodesFilterConditionValue
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a string value.
+    /// Factory method to create a union from a <see cref="string"/> value.
     /// </summary>
     public static CodesFilterConditionValue FromString(string value) => new("string", value);
 
     /// <summary>
-    /// Factory method to create a union from a bool value.
+    /// Factory method to create a union from a <see cref="bool"/> value.
     /// </summary>
     public static CodesFilterConditionValue FromBool(bool value) => new("bool", value);
 
     /// <summary>
-    /// Factory method to create a union from a int value.
+    /// Factory method to create a union from a <see cref="int"/> value.
     /// </summary>
     public static CodesFilterConditionValue FromInt(int value) => new("int", value);
 
     /// <summary>
-    /// Factory method to create a union from a IEnumerable<string> value.
+    /// Factory method to create a union from a <see cref="IEnumerable{String}"/> value.
     /// </summary>
     public static CodesFilterConditionValue FromListOfString(IEnumerable<string> value) =>
         new("list", value);
@@ -95,7 +95,7 @@ public class CodesFilterConditionValue
         IsInt() ? (int)Value! : throw new CortiClientException("Union type is not 'int'");
 
     /// <summary>
-    /// Returns the value as a <see cref="IEnumerable<string>"/> if <see cref="Type"/> is 'list', otherwise throws an exception.
+    /// Returns the value as a <see cref="IEnumerable{String}"/> if <see cref="Type"/> is 'list', otherwise throws an exception.
     /// </summary>
     /// <exception cref="CortiClientException">Thrown when <see cref="Type"/> is not 'list'.</exception>
     public IEnumerable<string> AsListOfString() =>
@@ -146,7 +146,7 @@ public class CodesFilterConditionValue
     }
 
     /// <summary>
-    /// Attempts to cast the value to a <see cref="IEnumerable<string>"/> and returns true if successful.
+    /// Attempts to cast the value to a <see cref="IEnumerable{String}"/> and returns true if successful.
     /// </summary>
     public bool TryGetListOfString(out IEnumerable<string>? value)
     {

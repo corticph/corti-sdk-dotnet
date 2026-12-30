@@ -30,21 +30,21 @@ public class DocumentsContext
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsContextWithFacts value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsContextWithFacts"/> value.
     /// </summary>
     public static DocumentsContext FromDocumentsContextWithFacts(
         Corti.DocumentsContextWithFacts value
     ) => new("documentsContextWithFacts", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsContextWithTranscript value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsContextWithTranscript"/> value.
     /// </summary>
     public static DocumentsContext FromDocumentsContextWithTranscript(
         Corti.DocumentsContextWithTranscript value
     ) => new("documentsContextWithTranscript", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsContextWithString value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsContextWithString"/> value.
     /// </summary>
     public static DocumentsContext FromDocumentsContextWithString(
         Corti.DocumentsContextWithString value

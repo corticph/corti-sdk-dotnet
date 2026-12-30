@@ -1,4 +1,3 @@
-using Corti.Agentic.Registry;
 using Corti.Core;
 
 namespace Corti.Agentic;
@@ -14,7 +13,6 @@ public partial class AgenticClient : IAgenticClient
             _client = client;
             Agents = new AgentsClient(_client);
             Contexts = new ContextsClient(_client);
-            Registry = new RegistryClient(_client);
         }
         catch (Exception ex)
         {
@@ -26,6 +24,4 @@ public partial class AgenticClient : IAgenticClient
     public IAgentsClient Agents { get; }
 
     public IContextsClient Contexts { get; }
-
-    public IRegistryClient Registry { get; }
 }

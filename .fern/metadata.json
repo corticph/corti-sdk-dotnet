@@ -1,7 +1,7 @@
 {
-  "cliVersion": "5.194.0",
+  "cliVersion": "5.258.0",
   "generatorName": "fernapi/fern-csharp-sdk",
-  "generatorVersion": "2.69.2",
+  "generatorVersion": "2.97.0",
   "generatorConfig": {
     "namespace": "Corti",
     "client-class-name": "CortiClient",
@@ -27,7 +27,7 @@
       }
     }
   },
-  "originGitCommit": "c109b6f5fc5b1b969e5b4baec3dfcc51e2556262",
+  "originGitCommit": "f98db3755c2a658c3e9e6d5bf97896e51f3eff78",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "requestedVersion": "0.0.0-dev",

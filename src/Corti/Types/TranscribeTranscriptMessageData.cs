@@ -33,14 +33,14 @@ public class TranscribeTranscriptMessageData
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.TranscribeTranscriptData value.
+    /// Factory method to create a union from a <see cref="Corti.TranscribeTranscriptData"/> value.
     /// </summary>
     public static TranscribeTranscriptMessageData FromTranscribeTranscriptData(
         Corti.TranscribeTranscriptData value
     ) => new("transcribeTranscriptData", value);
 
     /// <summary>
-    /// Factory method to create a union from a IEnumerable<TranscribeTranscriptData> value.
+    /// Factory method to create a union from a <see cref="IEnumerable{TranscribeTranscriptData}"/> value.
     /// </summary>
     public static TranscribeTranscriptMessageData FromListOfTranscribeTranscriptData(
         IEnumerable<TranscribeTranscriptData> value
@@ -66,7 +66,7 @@ public class TranscribeTranscriptMessageData
             : throw new CortiClientException("Union type is not 'transcribeTranscriptData'");
 
     /// <summary>
-    /// Returns the value as a <see cref="IEnumerable<TranscribeTranscriptData>"/> if <see cref="Type"/> is 'list', otherwise throws an exception.
+    /// Returns the value as a <see cref="IEnumerable{TranscribeTranscriptData}"/> if <see cref="Type"/> is 'list', otherwise throws an exception.
     /// </summary>
     /// <exception cref="CortiClientException">Thrown when <see cref="Type"/> is not 'list'.</exception>
     public IEnumerable<TranscribeTranscriptData> AsListOfTranscribeTranscriptData() =>
@@ -89,7 +89,7 @@ public class TranscribeTranscriptMessageData
     }
 
     /// <summary>
-    /// Attempts to cast the value to a <see cref="IEnumerable<TranscribeTranscriptData>"/> and returns true if successful.
+    /// Attempts to cast the value to a <see cref="IEnumerable{TranscribeTranscriptData}"/> and returns true if successful.
     /// </summary>
     public bool TryGetListOfTranscribeTranscriptData(
         out IEnumerable<TranscribeTranscriptData>? value

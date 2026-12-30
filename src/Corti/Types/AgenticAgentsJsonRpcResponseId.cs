@@ -30,12 +30,12 @@ public class AgenticAgentsJsonRpcResponseId
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a string value.
+    /// Factory method to create a union from a <see cref="string"/> value.
     /// </summary>
     public static AgenticAgentsJsonRpcResponseId FromString(string value) => new("string", value);
 
     /// <summary>
-    /// Factory method to create a union from a int value.
+    /// Factory method to create a union from a <see cref="int"/> value.
     /// </summary>
     public static AgenticAgentsJsonRpcResponseId FromInt(int value) => new("int", value);
 

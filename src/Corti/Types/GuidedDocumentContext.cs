@@ -30,20 +30,20 @@ public class GuidedDocumentContext
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonTextContext value.
+    /// Factory method to create a union from a <see cref="Corti.CommonTextContext"/> value.
     /// </summary>
     public static GuidedDocumentContext FromCommonTextContext(Corti.CommonTextContext value) =>
         new("commonTextContext", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonTranscriptContext value.
+    /// Factory method to create a union from a <see cref="Corti.CommonTranscriptContext"/> value.
     /// </summary>
     public static GuidedDocumentContext FromCommonTranscriptContext(
         Corti.CommonTranscriptContext value
     ) => new("commonTranscriptContext", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonFactsContext value.
+    /// Factory method to create a union from a <see cref="Corti.CommonFactsContext"/> value.
     /// </summary>
     public static GuidedDocumentContext FromCommonFactsContext(Corti.CommonFactsContext value) =>
         new("commonFactsContext", value);
