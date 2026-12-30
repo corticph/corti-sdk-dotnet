@@ -30,21 +30,21 @@ public class GuidedSectionImpactTemplateItem
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedSectionImpactTemplateDirect value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedSectionImpactTemplateDirect"/> value.
     /// </summary>
     public static GuidedSectionImpactTemplateItem FromGuidedSectionImpactTemplateDirect(
         Corti.GuidedSectionImpactTemplateDirect value
     ) => new("guidedSectionImpactTemplateDirect", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedSectionImpactTemplateInheritedSection value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedSectionImpactTemplateInheritedSection"/> value.
     /// </summary>
     public static GuidedSectionImpactTemplateItem FromGuidedSectionImpactTemplateInheritedSection(
         Corti.GuidedSectionImpactTemplateInheritedSection value
     ) => new("guidedSectionImpactTemplateInheritedSection", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedSectionImpactTemplateInheritedTemplate value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedSectionImpactTemplateInheritedTemplate"/> value.
     /// </summary>
     public static GuidedSectionImpactTemplateItem FromGuidedSectionImpactTemplateInheritedTemplate(
         Corti.GuidedSectionImpactTemplateInheritedTemplate value

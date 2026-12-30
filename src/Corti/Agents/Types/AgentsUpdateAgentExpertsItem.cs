@@ -30,14 +30,14 @@ public class AgentsUpdateAgentExpertsItem
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsCreateExpert value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsCreateExpert"/> value.
     /// </summary>
     public static AgentsUpdateAgentExpertsItem FromAgentsCreateExpert(
         Corti.AgentsCreateExpert value
     ) => new("agentsCreateExpert", value);
 
     /// <summary>
-    /// Factory method to create a union from a AgentsCreateExpertReference value.
+    /// Factory method to create a union from a <see cref="AgentsCreateExpertReference"/> value.
     /// </summary>
     public static AgentsUpdateAgentExpertsItem FromAgentsUpdateExpertReference(
         AgentsCreateExpertReference value

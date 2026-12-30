@@ -30,31 +30,31 @@ public class GuidedOutputSchema
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedStringNode value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedStringNode"/> value.
     /// </summary>
     public static GuidedOutputSchema FromGuidedStringNode(Corti.GuidedStringNode value) =>
         new("guidedStringNode", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedNumberNode value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedNumberNode"/> value.
     /// </summary>
     public static GuidedOutputSchema FromGuidedNumberNode(Corti.GuidedNumberNode value) =>
         new("guidedNumberNode", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedBoolNode value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedBoolNode"/> value.
     /// </summary>
     public static GuidedOutputSchema FromGuidedBoolNode(Corti.GuidedBoolNode value) =>
         new("guidedBoolNode", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedObjectNode value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedObjectNode"/> value.
     /// </summary>
     public static GuidedOutputSchema FromGuidedObjectNode(Corti.GuidedObjectNode value) =>
         new("guidedObjectNode", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedArrayNode value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedArrayNode"/> value.
     /// </summary>
     public static GuidedOutputSchema FromGuidedArrayNode(Corti.GuidedArrayNode value) =>
         new("guidedArrayNode", value);

@@ -296,6 +296,9 @@ public partial class TemplatesClient : ITemplatesClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -312,6 +315,7 @@ public partial class TemplatesClient : ITemplatesClient
                                 "templates/{0}",
                                 ValueConvert.ToPathParameterString(key)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },

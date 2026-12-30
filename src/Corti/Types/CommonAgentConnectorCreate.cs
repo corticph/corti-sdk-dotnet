@@ -33,7 +33,7 @@ public class CommonAgentConnectorCreate
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a object value.
+    /// Factory method to create a union from a <see cref="object"/> value.
     /// </summary>
     public static CommonAgentConnectorCreate FromUnknown(object value) => new("unknown", value);
 

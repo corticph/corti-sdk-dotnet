@@ -30,34 +30,34 @@ public class AuthTokenRequestBody
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AuthTokenRequestClientCredentials value.
+    /// Factory method to create a union from a <see cref="Corti.AuthTokenRequestClientCredentials"/> value.
     /// </summary>
     public static AuthTokenRequestBody FromAuthTokenRequestClientCredentials(
         Corti.AuthTokenRequestClientCredentials value
     ) => new("authTokenRequestClientCredentials", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AuthTokenRequestAuthorizationCode value.
+    /// Factory method to create a union from a <see cref="Corti.AuthTokenRequestAuthorizationCode"/> value.
     /// </summary>
     public static AuthTokenRequestBody FromAuthTokenRequestAuthorizationCode(
         Corti.AuthTokenRequestAuthorizationCode value
     ) => new("authTokenRequestAuthorizationCode", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AuthTokenRequestAuthorizationPkce value.
+    /// Factory method to create a union from a <see cref="Corti.AuthTokenRequestAuthorizationPkce"/> value.
     /// </summary>
     public static AuthTokenRequestBody FromAuthTokenRequestAuthorizationPkce(
         Corti.AuthTokenRequestAuthorizationPkce value
     ) => new("authTokenRequestAuthorizationPkce", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AuthTokenRequestRopc value.
+    /// Factory method to create a union from a <see cref="Corti.AuthTokenRequestRopc"/> value.
     /// </summary>
     public static AuthTokenRequestBody FromAuthTokenRequestRopc(Corti.AuthTokenRequestRopc value) =>
         new("authTokenRequestRopc", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AuthTokenRequestRefresh value.
+    /// Factory method to create a union from a <see cref="Corti.AuthTokenRequestRefresh"/> value.
     /// </summary>
     public static AuthTokenRequestBody FromAuthTokenRequestRefresh(
         Corti.AuthTokenRequestRefresh value

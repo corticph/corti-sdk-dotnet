@@ -30,13 +30,13 @@ public class AgentsContextItemsItem
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsTask value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsTask"/> value.
     /// </summary>
     public static AgentsContextItemsItem FromAgentsTask(Corti.AgentsTask value) =>
         new("agentsTask", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsMessage value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsMessage"/> value.
     /// </summary>
     public static AgentsContextItemsItem FromAgentsMessage(Corti.AgentsMessage value) =>
         new("agentsMessage", value);

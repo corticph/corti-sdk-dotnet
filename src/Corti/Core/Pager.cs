@@ -111,6 +111,10 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
 
     internal delegate bool? GetHasNextPage(TResponse response);
 
+    internal delegate double? GetPaginationValue(TResponse response);
+
+    internal delegate double? GetPageSize(TRequest request);
+
     private delegate (
         TRequest? nextRequest,
         bool hasNextPage,
@@ -148,7 +152,10 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
         GetStep? getStep,
         GetItems getItems,
         GetHasNextPage? getHasNextPage,
-        CancellationToken cancellationToken = default
+        CancellationToken cancellationToken = default,
+        GetPaginationValue? getTotal = null,
+        GetPaginationValue? getStart = null,
+        GetPageSize? getPageSize = null
     )
     {
         request ??= Activator.CreateInstance<TRequest>();
@@ -159,7 +166,10 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
             getOffset,
             setOffset,
             getStep,
-            getHasNextPage
+            getHasNextPage,
+            getTotal,
+            getStart,
+            getPageSize
         );
         var (nextRequest, hasNextPage, page) = parseApiCall(request, wrappedResponse);
         return new OffsetPager<TRequest, TRequestOptions, TResponse, TOffset, TStep, TItem>(
@@ -177,7 +187,10 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
         GetOffset getOffset,
         SetOffset setOffset,
         GetStep? getStep,
-        GetHasNextPage? getHasNextPage
+        GetHasNextPage? getHasNextPage,
+        GetPaginationValue? getTotal,
+        GetPaginationValue? getStart,
+        GetPageSize? getPageSize
     )
     {
         return (request, wrappedResponse) =>
@@ -188,7 +201,10 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
                 getOffset,
                 setOffset,
                 getStep,
-                getHasNextPage
+                getHasNextPage,
+                getTotal,
+                getStart,
+                getPageSize
             );
     }
 
@@ -214,7 +230,10 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
         GetOffset getOffset,
         SetOffset setOffset,
         GetStep? getStep,
-        GetHasNextPage? getHasNextPage
+        GetHasNextPage? getHasNextPage,
+        GetPaginationValue? getTotal,
+        GetPaginationValue? getStart,
+        GetPageSize? getPageSize
     )
     {
         var response = wrappedResponse.Data;
@@ -229,10 +248,22 @@ internal sealed class OffsetPager<TRequest, TRequestOptions, TResponse, TOffset,
             )
             : Page<TItem>.Empty;
         var offset = getOffset(request);
-        var hasNextPage = getHasNextPage?.Invoke(response) ?? items?.Count > 0;
+        var hasNextPage = getHasNextPage?.Invoke(response) ?? HasMoreItems();
         if (!hasNextPage)
         {
             return (default, false, page);
+        }
+
+        bool HasMoreItems()
+        {
+            if (items is null || items.Count == 0)
+            {
+                return false;
+            }
+            var total = getTotal?.Invoke(response);
+            var start = getStart?.Invoke(response);
+            return !(total.HasValue && start.HasValue && start.Value + items.Count >= total.Value)
+                && !(getPageSize?.Invoke(request) is double pageSize && items.Count < pageSize);
         }
 
         switch (offset)

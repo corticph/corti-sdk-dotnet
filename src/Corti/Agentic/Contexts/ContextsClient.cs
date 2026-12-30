@@ -169,6 +169,9 @@ public partial class ContextsClient : IContextsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -185,6 +188,7 @@ public partial class ContextsClient : IContextsClient
                                 "agentic/contexts/{0}",
                                 ValueConvert.ToPathParameterString(contextId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },

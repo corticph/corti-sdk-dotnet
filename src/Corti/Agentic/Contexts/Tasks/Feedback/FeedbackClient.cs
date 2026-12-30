@@ -31,6 +31,9 @@ public partial class FeedbackClient : IFeedbackClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -48,6 +51,7 @@ public partial class FeedbackClient : IFeedbackClient
                                 ValueConvert.ToPathParameterString(contextId),
                                 ValueConvert.ToPathParameterString(taskId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -164,6 +168,9 @@ public partial class FeedbackClient : IFeedbackClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -182,6 +189,7 @@ public partial class FeedbackClient : IFeedbackClient
                                 ValueConvert.ToPathParameterString(taskId)
                             ),
                             Body = request,
+                            QueryString = _queryString,
                             Headers = _headers,
                             ContentType = "application/json",
                             Options = options,
@@ -327,6 +335,9 @@ public partial class FeedbackClient : IFeedbackClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -345,6 +356,7 @@ public partial class FeedbackClient : IFeedbackClient
                                 ValueConvert.ToPathParameterString(taskId),
                                 ValueConvert.ToPathParameterString(feedbackId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },

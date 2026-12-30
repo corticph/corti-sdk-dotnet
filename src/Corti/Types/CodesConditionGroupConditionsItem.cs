@@ -30,14 +30,14 @@ public class CodesConditionGroupConditionsItem
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CodesFilterCondition value.
+    /// Factory method to create a union from a <see cref="Corti.CodesFilterCondition"/> value.
     /// </summary>
     public static CodesConditionGroupConditionsItem FromCodesFilterCondition(
         Corti.CodesFilterCondition value
     ) => new("codesFilterCondition", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CodesConditionGroup value.
+    /// Factory method to create a union from a <see cref="Corti.CodesConditionGroup"/> value.
     /// </summary>
     public static CodesConditionGroupConditionsItem FromCodesConditionGroup(
         Corti.CodesConditionGroup value

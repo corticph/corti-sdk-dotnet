@@ -30,21 +30,21 @@ public class GuidedDocumentsGenerateRequest
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedDocumentsGenerateByTemplateRef value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedDocumentsGenerateByTemplateRef"/> value.
     /// </summary>
     public static GuidedDocumentsGenerateRequest FromGuidedDocumentsGenerateByTemplateRef(
         Corti.GuidedDocumentsGenerateByTemplateRef value
     ) => new("guidedDocumentsGenerateByTemplateRef", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedDocumentsGenerateByAssembly value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedDocumentsGenerateByAssembly"/> value.
     /// </summary>
     public static GuidedDocumentsGenerateRequest FromGuidedDocumentsGenerateByAssembly(
         Corti.GuidedDocumentsGenerateByAssembly value
     ) => new("guidedDocumentsGenerateByAssembly", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedDocumentsGenerateByDynamic value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedDocumentsGenerateByDynamic"/> value.
     /// </summary>
     public static GuidedDocumentsGenerateRequest FromGuidedDocumentsGenerateByDynamic(
         Corti.GuidedDocumentsGenerateByDynamic value

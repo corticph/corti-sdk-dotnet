@@ -33,14 +33,14 @@ public class RecordingsListUnionResponse
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.RecordingsListResponse value.
+    /// Factory method to create a union from a <see cref="Corti.RecordingsListResponse"/> value.
     /// </summary>
     public static RecordingsListUnionResponse FromRecordingsListResponse(
         Corti.RecordingsListResponse value
     ) => new("recordingsListResponse", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.RecordingsListFullResponse value.
+    /// Factory method to create a union from a <see cref="Corti.RecordingsListFullResponse"/> value.
     /// </summary>
     public static RecordingsListUnionResponse FromRecordingsListFullResponse(
         Corti.RecordingsListFullResponse value

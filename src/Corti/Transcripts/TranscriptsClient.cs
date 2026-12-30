@@ -211,6 +211,9 @@ public partial class TranscriptsClient : ITranscriptsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -228,6 +231,7 @@ public partial class TranscriptsClient : ITranscriptsClient
                                 ValueConvert.ToPathParameterString(id)
                             ),
                             Body = request,
+                            QueryString = _queryString,
                             Headers = _headers,
                             ContentType = "application/json",
                             Options = options,
@@ -386,6 +390,9 @@ public partial class TranscriptsClient : ITranscriptsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -403,6 +410,7 @@ public partial class TranscriptsClient : ITranscriptsClient
                                 ValueConvert.ToPathParameterString(id),
                                 ValueConvert.ToPathParameterString(transcriptId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -560,6 +568,9 @@ public partial class TranscriptsClient : ITranscriptsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -577,6 +588,7 @@ public partial class TranscriptsClient : ITranscriptsClient
                                 ValueConvert.ToPathParameterString(id),
                                 ValueConvert.ToPathParameterString(transcriptId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -702,6 +714,9 @@ public partial class TranscriptsClient : ITranscriptsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -719,6 +734,7 @@ public partial class TranscriptsClient : ITranscriptsClient
                                 ValueConvert.ToPathParameterString(id),
                                 ValueConvert.ToPathParameterString(transcriptId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },

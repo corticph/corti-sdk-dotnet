@@ -30,6 +30,9 @@ public partial class ConnectorsClient : IConnectorsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -46,6 +49,7 @@ public partial class ConnectorsClient : IConnectorsClient
                                 "agentic/agents/{0}/connectors",
                                 ValueConvert.ToPathParameterString(agentId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -161,6 +165,9 @@ public partial class ConnectorsClient : IConnectorsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -178,6 +185,7 @@ public partial class ConnectorsClient : IConnectorsClient
                                 ValueConvert.ToPathParameterString(agentId)
                             ),
                             Body = request,
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -321,6 +329,9 @@ public partial class ConnectorsClient : IConnectorsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -338,6 +349,7 @@ public partial class ConnectorsClient : IConnectorsClient
                                 ValueConvert.ToPathParameterString(agentId),
                                 ValueConvert.ToPathParameterString(agentConnectorId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -453,6 +465,9 @@ public partial class ConnectorsClient : IConnectorsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -470,6 +485,7 @@ public partial class ConnectorsClient : IConnectorsClient
                                 ValueConvert.ToPathParameterString(agentId),
                                 ValueConvert.ToPathParameterString(agentConnectorId)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },

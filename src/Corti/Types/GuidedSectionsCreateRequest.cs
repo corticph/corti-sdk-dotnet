@@ -30,14 +30,14 @@ public class GuidedSectionsCreateRequest
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedSectionsCreateFromInheritanceRequest value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedSectionsCreateFromInheritanceRequest"/> value.
     /// </summary>
     public static GuidedSectionsCreateRequest FromGuidedSectionsCreateFromInheritanceRequest(
         Corti.GuidedSectionsCreateFromInheritanceRequest value
     ) => new("guidedSectionsCreateFromInheritanceRequest", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedSectionsCreateFromScratchRequest value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedSectionsCreateFromScratchRequest"/> value.
     /// </summary>
     public static GuidedSectionsCreateRequest FromGuidedSectionsCreateFromScratchRequest(
         Corti.GuidedSectionsCreateFromScratchRequest value
