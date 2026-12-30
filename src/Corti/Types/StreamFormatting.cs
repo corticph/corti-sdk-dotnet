@@ -47,6 +47,12 @@ public record StreamFormatting : IJsonOnDeserialized
     [JsonPropertyName("ordinals")]
     public StreamFormattingOrdinals? Ordinals { get; set; }
 
+    /// <summary>
+    /// Formatting for roman numerals.
+    /// </summary>
+    [JsonPropertyName("romanNumerals")]
+    public StreamFormattingRomanNumerals? RomanNumerals { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

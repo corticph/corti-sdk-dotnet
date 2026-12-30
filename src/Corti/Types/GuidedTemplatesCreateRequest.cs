@@ -30,14 +30,14 @@ public class GuidedTemplatesCreateRequest
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedTemplatesCreateFromInheritanceRequest value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedTemplatesCreateFromInheritanceRequest"/> value.
     /// </summary>
     public static GuidedTemplatesCreateRequest FromGuidedTemplatesCreateFromInheritanceRequest(
         Corti.GuidedTemplatesCreateFromInheritanceRequest value
     ) => new("guidedTemplatesCreateFromInheritanceRequest", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.GuidedTemplatesCreateFromScratchRequest value.
+    /// Factory method to create a union from a <see cref="Corti.GuidedTemplatesCreateFromScratchRequest"/> value.
     /// </summary>
     public static GuidedTemplatesCreateRequest FromGuidedTemplatesCreateFromScratchRequest(
         Corti.GuidedTemplatesCreateFromScratchRequest value

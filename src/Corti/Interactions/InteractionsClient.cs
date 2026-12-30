@@ -180,6 +180,9 @@ public partial class InteractionsClient : IInteractionsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -194,6 +197,7 @@ public partial class InteractionsClient : IInteractionsClient
                             Method = HttpMethod.Post,
                             Path = "interactions/",
                             Body = request,
+                            QueryString = _queryString,
                             Headers = _headers,
                             ContentType = "application/json",
                             Options = options,
@@ -278,6 +282,20 @@ public partial class InteractionsClient : IInteractionsClient
                                         ),
                                     }
                                 );
+                            case 409:
+                                throw new ConflictError(
+                                    JsonUtils.Deserialize<object>(responseBody),
+                                    rawResponse: new Corti.RawResponse()
+                                    {
+                                        StatusCode = response.Raw.StatusCode,
+                                        Url =
+                                            response.Raw.RequestMessage?.RequestUri
+                                            ?? new Uri("about:blank"),
+                                        Headers = ResponseHeaders.FromHttpResponseMessage(
+                                            response.Raw
+                                        ),
+                                    }
+                                );
                             case 500:
                                 throw new InternalServerError(
                                     JsonUtils.Deserialize<ErrorResponse>(responseBody),
@@ -337,6 +355,9 @@ public partial class InteractionsClient : IInteractionsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -353,6 +374,7 @@ public partial class InteractionsClient : IInteractionsClient
                                 "interactions/{0}",
                                 ValueConvert.ToPathParameterString(id)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -467,6 +489,9 @@ public partial class InteractionsClient : IInteractionsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -483,6 +508,7 @@ public partial class InteractionsClient : IInteractionsClient
                                 "interactions/{0}",
                                 ValueConvert.ToPathParameterString(id)
                             ),
+                            QueryString = _queryString,
                             Headers = _headers,
                             Options = options,
                         },
@@ -566,6 +592,9 @@ public partial class InteractionsClient : IInteractionsClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
@@ -583,6 +612,7 @@ public partial class InteractionsClient : IInteractionsClient
                                 ValueConvert.ToPathParameterString(id)
                             ),
                             Body = request,
+                            QueryString = _queryString,
                             Headers = _headers,
                             ContentType = "application/json",
                             Options = options,
@@ -641,6 +671,20 @@ public partial class InteractionsClient : IInteractionsClient
                         {
                             case 403:
                                 throw new ForbiddenError(
+                                    JsonUtils.Deserialize<object>(responseBody),
+                                    rawResponse: new Corti.RawResponse()
+                                    {
+                                        StatusCode = response.Raw.StatusCode,
+                                        Url =
+                                            response.Raw.RequestMessage?.RequestUri
+                                            ?? new Uri("about:blank"),
+                                        Headers = ResponseHeaders.FromHttpResponseMessage(
+                                            response.Raw
+                                        ),
+                                    }
+                                );
+                            case 409:
+                                throw new ConflictError(
                                     JsonUtils.Deserialize<object>(responseBody),
                                     rawResponse: new Corti.RawResponse()
                                     {
@@ -744,7 +788,6 @@ public partial class InteractionsClient : IInteractionsClient
     ///     {
     ///         Encounter = new InteractionsEncounterCreateRequest
     ///         {
-    ///             Identifier = "identifier",
     ///             Status = InteractionsEncounterStatusEnum.Planned,
     ///             Type = InteractionsEncounterTypeEnum.FirstConsultation,
     ///         },

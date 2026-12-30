@@ -30,14 +30,14 @@ public class DocumentsCreateRequest
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsCreateRequestWithTemplateKey value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsCreateRequestWithTemplateKey"/> value.
     /// </summary>
     public static DocumentsCreateRequest FromDocumentsCreateRequestWithTemplateKey(
         Corti.DocumentsCreateRequestWithTemplateKey value
     ) => new("documentsCreateRequestWithTemplateKey", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsCreateRequestWithTemplate value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsCreateRequestWithTemplate"/> value.
     /// </summary>
     public static DocumentsCreateRequest FromDocumentsCreateRequestWithTemplate(
         Corti.DocumentsCreateRequestWithTemplate value

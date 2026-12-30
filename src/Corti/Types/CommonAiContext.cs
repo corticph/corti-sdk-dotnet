@@ -30,13 +30,13 @@ public class CommonAiContext
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonTextContext value.
+    /// Factory method to create a union from a <see cref="Corti.CommonTextContext"/> value.
     /// </summary>
     public static CommonAiContext FromCommonTextContext(Corti.CommonTextContext value) =>
         new("commonTextContext", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonDocumentIdContext value.
+    /// Factory method to create a union from a <see cref="Corti.CommonDocumentIdContext"/> value.
     /// </summary>
     public static CommonAiContext FromCommonDocumentIdContext(
         Corti.CommonDocumentIdContext value

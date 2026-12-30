@@ -30,19 +30,19 @@ public class AgentsPart
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsTextPart value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsTextPart"/> value.
     /// </summary>
     public static AgentsPart FromAgentsTextPart(Corti.AgentsTextPart value) =>
         new("agentsTextPart", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsFilePart value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsFilePart"/> value.
     /// </summary>
     public static AgentsPart FromAgentsFilePart(Corti.AgentsFilePart value) =>
         new("agentsFilePart", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsDataPart value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsDataPart"/> value.
     /// </summary>
     public static AgentsPart FromAgentsDataPart(Corti.AgentsDataPart value) =>
         new("agentsDataPart", value);

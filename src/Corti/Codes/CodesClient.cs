@@ -29,7 +29,11 @@ public partial class CodesClient : ICodesClient
         return await _client
             .Options.ExceptionHandler.TryCatchAsync(async () =>
             {
+                var _queryString = new Corti.Core.QueryStringBuilder.Builder(capacity: 0)
+                    .MergeAdditional(options?.AdditionalQueryParameters)
+                    .Build();
                 var _headers = await new Corti.Core.HeadersBuilder.Builder()
+                    .Add("X-Corti-Retention-Policy", request.CortiRetentionPolicy)
                     .Add(_client.Options.Headers)
                     .Add(_client.Options.AdditionalHeaders)
                     .Add(options?.AdditionalHeaders)
@@ -43,6 +47,7 @@ public partial class CodesClient : ICodesClient
                             Method = HttpMethod.Post,
                             Path = "tools/coding/",
                             Body = request,
+                            QueryString = _queryString,
                             Headers = _headers,
                             ContentType = "application/json",
                             Options = options,

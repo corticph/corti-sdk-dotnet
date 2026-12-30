@@ -73,6 +73,7 @@ public class HasNextPageOffsetTest
     private class Request
     {
         public Pagination? Pagination { get; set; }
+        public int? Limit { get; set; }
     }
 
     private class Pagination
@@ -84,6 +85,51 @@ public class HasNextPageOffsetTest
     {
         public Data? Data { get; set; }
         public bool HasNext { get; set; }
+    }
+
+    [TestCase(null, 5, 3, 2, 2, false)]
+    [TestCase(null, 5, 0, 2, 2, true)]
+    [TestCase(null, null, 0, 3, 2, false)]
+    [TestCase(null, null, 0, null, 2, false)]
+    [TestCase(null, null, 0, null, 3, true)]
+    [TestCase(null, 0, null, 2, 2, true)]
+    [TestCase(true, 5, 3, null, 2, true)]
+    [TestCase(false, 5, 0, 2, 2, false)]
+    [TestCase(null, null, null, null, 0, false)]
+    public async SystemTask OffsetPagerUsesMetadataAndEffectivePageSize(
+        bool? hasNext,
+        int? total,
+        int? start,
+        int? limit,
+        int itemCount,
+        bool expected
+    )
+    {
+        var pager = await OffsetPager<
+            Request,
+            object?,
+            Response,
+            int,
+            object?,
+            string
+        >.CreateInstanceAsync(
+            new Request { Limit = limit },
+            null,
+            (_, _, _) => SystemTask.FromResult(Wrap(new Response())),
+            _ => 0,
+            (_, _) => { },
+            null,
+            _ => Enumerable.Repeat("item", itemCount).ToList(),
+            _ => hasNext,
+            getTotal: _ => total,
+            getStart: _ => start,
+            getPageSize: request => request.Limit ?? 3
+        );
+        Assert.Multiple(() =>
+        {
+            Assert.That(pager.CurrentPage.Items.Count, Is.EqualTo(itemCount));
+            Assert.That(pager.HasNextPage, Is.EqualTo(expected));
+        });
     }
 
     private class Data

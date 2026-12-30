@@ -33,35 +33,35 @@ public class CommonConnectorCreateRequest
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonRegistryConnectorCreate value.
+    /// Factory method to create a union from a <see cref="Corti.CommonRegistryConnectorCreate"/> value.
     /// </summary>
     public static CommonConnectorCreateRequest FromCommonRegistryConnectorCreate(
         Corti.CommonRegistryConnectorCreate value
     ) => new("commonRegistryConnectorCreate", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonMcpConnectorCreate value.
+    /// Factory method to create a union from a <see cref="Corti.CommonMcpConnectorCreate"/> value.
     /// </summary>
     public static CommonConnectorCreateRequest FromCommonMcpConnectorCreate(
         Corti.CommonMcpConnectorCreate value
     ) => new("commonMcpConnectorCreate", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonAgentConnectorCreate value.
+    /// Factory method to create a union from a <see cref="Corti.CommonAgentConnectorCreate"/> value.
     /// </summary>
     public static CommonConnectorCreateRequest FromCommonAgentConnectorCreate(
         Corti.CommonAgentConnectorCreate value
     ) => new("commonAgentConnectorCreate", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonA2AConnectorCreate value.
+    /// Factory method to create a union from a <see cref="Corti.CommonA2AConnectorCreate"/> value.
     /// </summary>
     public static CommonConnectorCreateRequest FromCommonA2AConnectorCreate(
         Corti.CommonA2AConnectorCreate value
     ) => new("commonA2AConnectorCreate", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonSchemaConnectorCreate value.
+    /// Factory method to create a union from a <see cref="Corti.CommonSchemaConnectorCreate"/> value.
     /// </summary>
     public static CommonConnectorCreateRequest FromCommonSchemaConnectorCreate(
         Corti.CommonSchemaConnectorCreate value

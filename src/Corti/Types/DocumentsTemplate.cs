@@ -30,14 +30,14 @@ public class DocumentsTemplate
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsTemplateWithSections value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsTemplateWithSections"/> value.
     /// </summary>
     public static DocumentsTemplate FromDocumentsTemplateWithSections(
         Corti.DocumentsTemplateWithSections value
     ) => new("documentsTemplateWithSections", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.DocumentsTemplateWithSectionKeys value.
+    /// Factory method to create a union from a <see cref="Corti.DocumentsTemplateWithSectionKeys"/> value.
     /// </summary>
     public static DocumentsTemplate FromDocumentsTemplateWithSectionKeys(
         Corti.DocumentsTemplateWithSectionKeys value

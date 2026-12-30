@@ -126,9 +126,23 @@ public class JsonElementComparer : IEqualityComparer<JsonElement>
 
     private bool IsLikelyDateTimeString(string? str)
     {
-        // Simple heuristic to identify likely ISO date time strings
         return str is not null
-            && (str.Contains("T") && (str.EndsWith("Z") || str.Contains("+") || str.Contains("-")));
+            && (IsLikelyIso8601DateTimeString(str) || IsLikelyRfc2822DateTimeString(str));
+    }
+
+    private static bool IsLikelyIso8601DateTimeString(string str)
+    {
+        return str.Contains("T") && (str.EndsWith("Z") || str.Contains("+") || str.Contains("-"));
+    }
+
+    // e.g. "Mon, 15 Jan 2024 09:30:00 +0000"
+    private static bool IsLikelyRfc2822DateTimeString(string str)
+    {
+        return str.Length > 4
+            && char.IsLetter(str[0])
+            && char.IsLetter(str[1])
+            && char.IsLetter(str[2])
+            && str[3] == ',';
     }
 
     private bool AreEquivalentDateTimeStrings(string str1, string str2)

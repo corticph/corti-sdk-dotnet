@@ -33,33 +33,33 @@ public class CommonConnectorResponse
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonRegistryConnectorProvisioned value.
+    /// Factory method to create a union from a <see cref="Corti.CommonRegistryConnectorProvisioned"/> value.
     /// </summary>
     public static CommonConnectorResponse FromCommonRegistryConnectorProvisioned(
         Corti.CommonRegistryConnectorProvisioned value
     ) => new("commonRegistryConnectorProvisioned", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonMcpConnector value.
+    /// Factory method to create a union from a <see cref="Corti.CommonMcpConnector"/> value.
     /// </summary>
     public static CommonConnectorResponse FromCommonMcpConnector(Corti.CommonMcpConnector value) =>
         new("commonMcpConnector", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonAgentConnector value.
+    /// Factory method to create a union from a <see cref="Corti.CommonAgentConnector"/> value.
     /// </summary>
     public static CommonConnectorResponse FromCommonAgentConnector(
         Corti.CommonAgentConnector value
     ) => new("commonAgentConnector", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonA2AConnector value.
+    /// Factory method to create a union from a <see cref="Corti.CommonA2AConnector"/> value.
     /// </summary>
     public static CommonConnectorResponse FromCommonA2AConnector(Corti.CommonA2AConnector value) =>
         new("commonA2AConnector", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.CommonSchemaConnector value.
+    /// Factory method to create a union from a <see cref="Corti.CommonSchemaConnector"/> value.
     /// </summary>
     public static CommonConnectorResponse FromCommonSchemaConnector(
         Corti.CommonSchemaConnector value

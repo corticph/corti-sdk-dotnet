@@ -30,13 +30,13 @@ public class AgentsFilePartFile
     public object? Value { get; internal set; }
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsFileWithUri value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsFileWithUri"/> value.
     /// </summary>
     public static AgentsFilePartFile FromAgentsFileWithUri(Corti.AgentsFileWithUri value) =>
         new("agentsFileWithUri", value);
 
     /// <summary>
-    /// Factory method to create a union from a Corti.AgentsFileWithBytes value.
+    /// Factory method to create a union from a <see cref="Corti.AgentsFileWithBytes"/> value.
     /// </summary>
     public static AgentsFilePartFile FromAgentsFileWithBytes(Corti.AgentsFileWithBytes value) =>
         new("agentsFileWithBytes", value);
