@@ -5,7 +5,7 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 /// <summary>
-/// A connector provisioned from a registry entry.
+/// Deprecated: a connector provisioned from a registry entry, kept for backward compatibility with existing v2 clients and already-attached connectors. Internally the server replaces `type: registry` with the connector's actual type (`agent` for registry experts); new integrations should use the per-type `registry` reference.
 /// </summary>
 [Serializable]
 public record CommonRegistryConnectorProvisioned : IJsonOnDeserialized
@@ -50,6 +50,12 @@ public record CommonRegistryConnectorProvisioned : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; set; }
+
+    /// <summary>
+    /// Authentication configuration
+    /// </summary>
+    [JsonPropertyName("auth")]
+    public IEnumerable<CommonConnectorAuth>? Auth { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

@@ -7,7 +7,7 @@ namespace Corti;
 public record InteractionsCreateRequest
 {
     /// <summary>
-    /// A unique identifier for the medical professional responsible for this interaction. If nulled, automatically set to a uuid.
+    /// A unique identifier for the medical professional responsible for this interaction. If empty, automatically set to a uuid.
     /// </summary>
     [JsonPropertyName("assignedUserId")]
     public string? AssignedUserId { get; set; }

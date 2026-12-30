@@ -5,7 +5,7 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 /// <summary>
-/// Request body for attaching a registry connector.
+/// Deprecated: request body for attaching a registry connector, kept for backward compatibility with existing v2 clients. Internally the server replaces `type: registry` with `agent` and resolves the entry to a registry reference; new integrations should use the per-type `registry` reference instead.
 /// </summary>
 [Serializable]
 public record CommonRegistryConnectorCreate : IJsonOnDeserialized

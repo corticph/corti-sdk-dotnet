@@ -5,7 +5,7 @@ using global::System.Text.Json.Serialization;
 namespace Corti;
 
 /// <summary>
-/// A connector that delegates to another agent.
+/// A connector that delegates to another agent, either an inline agent reference or a registry entry of type `agent`.
 /// </summary>
 [Serializable]
 public record CommonAgentConnector : IJsonOnDeserialized
@@ -25,7 +25,13 @@ public record CommonAgentConnector : IJsonOnDeserialized
     } = new();
 
     [JsonPropertyName("agentId")]
-    public required string AgentId { get; set; }
+    public string? AgentId { get; set; }
+
+    /// <summary>
+    /// Registry source of the connector. Present only on registry-sourced connectors; inline connectors omit `registry` entirely. For `agent`-type registry connectors, the registry entry's `config.systemPrompt` is required and always exposed by the API.
+    /// </summary>
+    [JsonPropertyName("registry")]
+    public AgenticRegistryConnectorReferenceResolved? Registry { get; set; }
 
     /// <summary>
     /// Server-generated connector identifier (prefixed UUIDv7). Stable across PATCH
@@ -41,6 +47,12 @@ public record CommonAgentConnector : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("enabled")]
     public bool? Enabled { get; set; }
+
+    /// <summary>
+    /// Authentication configuration
+    /// </summary>
+    [JsonPropertyName("auth")]
+    public IEnumerable<CommonConnectorAuth>? Auth { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
